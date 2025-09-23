@@ -27,9 +27,9 @@ def test_mojeek_build_payload() -> None:
 
 def test_yahoo_extract_url() -> None:
     """Test Yahoo extract_url function."""
-    url = "https://www.bing.com/aclick?ld=e1/RU=https://example.com/RS=^AD"
+    url = "https://www.bing.com/aclick?ld=e1/RU=https://yahoo.com/RS=^AD"
     extracted = extract_url(url)
-    assert extracted == "https://example.com"
+    assert extracted == "https://yahoo.com"
 
 
 def test_yahoo_build_payload() -> None:
@@ -56,12 +56,12 @@ def test_yahoo_post_extract_results() -> None:
 
     # Mock results
     results = [
-        TextResult(title="Test", href="https://example.com", body="Body"),
+        TextResult(title="Test", href="https://yahoo.com", body="Body"),
         TextResult(title="Bing", href="https://www.bing.com/aclick?ld=e1/RU=https://bing.com/RS=^AD", body="Body"),
-        TextResult(title="RU", href="https://example.com/RU=test/RS=other", body="Body"),
+        TextResult(title="RU", href="https://yahoo.com/RU=test/RS=other", body="Body"),
     ]
 
     filtered = engine.post_extract_results(results)
     assert len(filtered) == 2
-    assert filtered[0].href == "https://example.com"
+    assert filtered[0].href == "https://yahoo.com"
     assert filtered[1].href == "test"
